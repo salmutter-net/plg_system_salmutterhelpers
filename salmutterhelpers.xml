@@ -2,9 +2,9 @@
 <extension version="4" type="plugin" group="system" method="upgrade">
 	<name>System – Joomla Helpers Loader</name>
 	<author>salmutter.net</author>
-	<creationDate>2026-04</creationDate>
+	<creationDate>2026-12</creationDate>
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-	<version>0.7.2</version>
+	<version>0.7.3</version>
 	<description><![CDATA[
 <p>System plugin that provides shared Joomla helper classes under the <code>SalmutterNet\JoomlaHelpers</code> namespace and optionally loads project-local helpers.</p>
 
@@ -43,6 +43,9 @@
 		<folder plugin="salmutterhelpers">services</folder>
 		<folder>src</folder>
 	</files>
+	<updateservers>
+		<server type="extension" name="System – Joomla Helpers Loader">https://raw.githubusercontent.com/salmutter-net/plg_system_salmutterhelpers/main/update.xml</server>
+	</updateservers>
 	<config>
 		<fields name="params">
 			<fieldset name="basic">

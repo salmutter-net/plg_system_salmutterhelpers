@@ -6,6 +6,7 @@ use Joomla\CMS\Access\Rules;
 use Joomla\CMS\Factory;
 use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 use Joomla\Component\Fields\Administrator\Table\FieldTable;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 
 final class Fields
@@ -67,7 +68,7 @@ final class Fields
     int $ordering = 0,
     array $rules = []
     ): int|false {
-        $db   = Factory::getDbo();
+        $db   = Factory::getContainer()->get(DatabaseInterface::class);
         $date = Factory::getDate()->toSql();
 
         if ($type === 'editor' && !isset($params['filter'])) {
@@ -97,8 +98,8 @@ final class Fields
         'fieldparams'       => $fieldparamsRegistry->toString(),
         'created_time'      => $date,
         'modified_time'     => $date,
-        'created_user_id'   => Factory::getUser()->id,
-        'modified_by'       => Factory::getUser()->id,
+        'created_user_id'   => (int) (Factory::getApplication()->getIdentity()?->id ?? 0),
+        'modified_by'       => (int) (Factory::getApplication()->getIdentity()?->id ?? 0),
         ];
 
         try {
@@ -132,7 +133,7 @@ final class Fields
     private static function createFieldAsset(int $fieldId, array $rules = []): bool
     {
         try {
-            $fieldTable = new FieldTable(Factory::getDbo());
+            $fieldTable = new FieldTable(Factory::getContainer()->get(DatabaseInterface::class));
         } catch (\Throwable $e) {
             return false;
         }
@@ -217,7 +218,7 @@ final class Fields
      */
     public static function exists(string $title, string $context = self::CONTEXT_ARTICLE): int|false
     {
-        $db = Factory::getDbo();
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true)
         ->select($db->quoteName('id'))
         ->from($db->quoteName('#__fields'))
@@ -239,7 +240,7 @@ final class Fields
      */
     public static function existsByName(string $name, string $context = self::CONTEXT_ARTICLE): int|false
     {
-        $db = Factory::getDbo();
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true)
         ->select($db->quoteName('id'))
         ->from($db->quoteName('#__fields'))
